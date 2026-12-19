@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8EFE6" />
+  <title>Save the Date — Júlia Mendonça de Souza | Formatura 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Identidade Visual (Instrument Serif, Cormorant Garamond, Great Vibes, DM Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bordo: #6D1030;
+      --vinho: #3E081B;
+      --creme: #F8EFE6;
+      --blush: #EBC7D2;
+      --rosa-lirio: #E5508A;
+      --salvia: #A9AE8A;
+      --vinil: #161415;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--creme);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--bordo);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        background-color: #260611;
+      }
+    }
+
+    /* Container Principal 9:16 Fullscreen Mobile-First (100vw x 100dvh no mobile, 430px 9:16 no desktop) */
+    .invitation-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--creme);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(235, 199, 210, 0.44) 0%, transparent 46%),
+        radial-gradient(circle at 85% 88%, rgba(169, 174, 138, 0.22) 0%, transparent 50%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .invitation-shell {
+        max-width: 430px;
+        margin: 0 auto;
+        box-shadow: 0 25px 75px -15px rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    /* Textura sutil de papel editorial */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      z-index: 30;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    /* Tipografias da Identidade */
+    .font-serif-title {
+      font-family: 'Instrument Serif', serif;
+    }
+    .font-date-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-sans-body {
+      font-family: 'DM Sans', sans-serif;
+    }
+    .font-signature {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Animação contínua de rotação do disco de vinil */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 7.5s linear infinite;
+      transform-origin: 180px 180px;
+    }
+
+    /* Sutil vibração da agulha quando tocando */
+    @keyframes needleMicroVibration {
+      0%, 100% { transform: rotate(24.5deg) translateY(0px); }
+      50% { transform: rotate(24.8deg) translateY(0.4px); }
+    }
+
+    .tonearm-group {
+      transform-origin: 294px 66px;
+      transform: rotate(0deg);
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tonearm-group.playing {
+      transform: rotate(24.5deg);
+    }
+
+    .tonearm-group.vibrating {
+      animation: needleMicroVibration 0.45s ease-in-out infinite;
+    }
+
+    /* Animação de queda com quique editorial para o Capelo */
+    @keyframes capeloDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-90px) rotate(-28deg) scale(0.85);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(3px) rotate(-11deg) scale(1.03);
+      }
+      75% {
+        transform: translateY(-5px) rotate(-16deg) scale(0.99);
+      }
+      90% {
+        transform: translateY(1px) rotate(-13deg) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0px) rotate(-14deg) scale(1);
+      }
+    }
+
+    .capelo-animate {
+      animation: capeloDrop 1.05s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    /* Indicador suave de rolagem para baixo */
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateY(0px); opacity: 0.72; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .scroll-hint {
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Pulso elegante do selo de abertura */
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); box-shadow: 0 14px 34px -6px rgba(109, 16, 48, 0.45), 0 0 0 0 rgba(229, 80, 138, 0.35); }
+      50% { transform: scale(1.03); box-shadow: 0 18px 38px -6px rgba(109, 16, 48, 0.55), 0 0 0 12px rgba(229, 80, 138, 0); }
+    }
+    .seal-pulse {
+      animation: sealBreath 2.6s ease-in-out infinite;
+    }
+
+    /* Efeito de brilho no botão principal */
+    .btn-bordo {
+      background: linear-gradient(135deg, #6D1030 0%, #520A23 100%);
+      color: #F8EFE6;
+      box-shadow: 0 10px 24px -6px rgba(109, 16, 48, 0.42), inset 0 1px 0 rgba(235, 199, 210, 0.25);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-bordo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(109, 16, 48, 0.52), inset 0 1px 0 rgba(235, 199, 210, 0.35);
+    }
+    .btn-bordo:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Caixas do letreiro da contagem regressiva */
+    .countdown-tile {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(109, 16, 48, 0.16);
+      box-shadow: 0 4px 12px rgba(62, 8, 27, 0.05);
+    }
+
+    /* Transições suaves para entradas */
+    .reveal-stage {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-stage.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .turntable-reveal {
+      opacity: 0;
+      transform: scale(0.94) translateY(8px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .turntable-reveal.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Transição de saída da tela de abertura */
+    .envelope-overlay {
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Player YouTube IFrame API (tamanho mínimo válido para políticas de autoplay mobile) -->
+  <div class="fixed bottom-0 right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <div id="ytMusicPlayer"></div>
+  </div>
+
+  <!-- Container Principal 9:16 Fullscreen Mobile-First -->
+  <main id="appContainer" class="invitation-shell">
+
+    <!-- Textura sutil de papel -->
+    <div class="paper-grain"></div>
+
+    <!-- =====================================================================
+         TELA INICIAL DE ABERTURA (DESTRAVA ÁUDIO NO iOS SAFARI & ANDROID)
+         ===================================================================== -->
+    <div id="envelopeOverlay"
+         class="envelope-overlay fixed inset-0 sm:max-w-[430px] sm:mx-auto z-50 flex flex-col items-center justify-center px-6 text-center bg-[#F8EFE6]"
+         style="background-image: radial-gradient(circle at 20% 18%, rgba(235, 199, 210, 0.52) 0%, transparent 50%), radial-gradient(circle at 82% 84%, rgba(169, 174, 138, 0.28) 0%, transparent 52%);">
+
+      <!-- Linhas editoriais sutis -->
+      <div class="flex items-center gap-2.5 mb-6">
+        <span class="w-8 h-[1px] bg-[#A9AE8A]"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#E5508A]"></span>
+        <span class="w-8 h-[1px] bg-[#A9AE8A]"></span>
+      </div>
+
+      <p class="font-serif-title italic text-[32px] sm:text-[36px] text-[#6D1030] leading-tight mb-1">
+        Save the Date
+      </p>
+      <p class="font-signature text-[36px] sm:text-[40px] text-[#6D1030] leading-none mb-8">
+        Júlia Mendonça de Souza
+      </p>
+
+      <!-- Selo de Lacre Bordô com toque imediato -->
+      <button id="openInviteBtn"
+              type="button"
+              class="seal-pulse group relative w-36 h-36 rounded-full bg-[#6D1030] border-2 border-[#EBC7D2]/50 flex flex-col items-center justify-center text-[#F8EFE6] px-4 cursor-pointer active:scale-95 transition">
+        <span class="absolute inset-2 rounded-full border border-[#EBC7D2]/30"></span>
+        <svg class="w-6 h-6 text-[#E5508A] mb-1.5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <span class="font-sans-body text-[11px] uppercase tracking-[0.18em] font-medium leading-snug text-[#F8EFE6]">
+          Toque para abrir o convite
+        </span>
+      </button>
+
+      <p class="mt-7 text-[11px] tracking-[0.14em] uppercase text-[#3E081B]/65">
+        Ative o som para a experiência completa
+      </p>
+    </div>
+
+    <!-- =====================================================================
+         DOBRA 1 (HERO 100dvh): TOCA-DISCOS + GRADUAÇÃO + CAPELO + NOME
+         ===================================================================== -->
+    <section class="relative w-full h-[100dvh] flex flex-col justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+
+      <!-- Controles Flutuantes Discretos no Topo (Replay à esquerda, Som Play/Pause à direita) -->
+      <div class="relative z-20 flex items-center justify-between pt-1">
+        <button id="replayBtn"
+                type="button"
+                title="Rever animação de 15s"
+                class="px-3 py-1.5 rounded-full bg-[#F8EFE6]/90 hover:bg-[#EBC7D2]/60 border border-[#6D1030]/20 text-[#6D1030] text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-sm transition active:scale-95">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Replay</span>
+        </button>
+
+        <button id="musicPillBtn"
+                type="button"
+                title="Tocar ou pausar Promiscuous - Nelly Furtado"
+                class="px-3 py-1.5 rounded-full bg-[#F8EFE6]/90 hover:bg-[#EBC7D2]/60 border border-[#6D1030]/20 text-[#6D1030] text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-sm transition active:scale-95 max-w-[210px]">
+          <span id="musicEqualizer" class="flex items-end gap-[2px] h-3 shrink-0">
+            <span class="w-[2px] h-1.5 bg-[#E5508A] rounded-full animate-pulse"></span>
+            <span class="w-[2px] h-3 bg-[#6D1030] rounded-full animate-bounce"></span>
+            <span class="w-[2px] h-2 bg-[#E5508A] rounded-full animate-pulse"></span>
+          </span>
+          <span id="musicStatusText" class="truncate">Promiscuous · Nelly Furtado</span>
+        </button>
+      </div>
+
+      <!-- PALCO CENTRAL: TOCA-DISCOS ILUSTRADO & VINIL ANIMADO -->
+      <div class="relative z-20 flex-1 flex flex-col items-center justify-center my-1 min-h-0">
+        <div id="turntableWrapper" class="turntable-reveal w-[84vw] max-w-[335px] aspect-square flex items-center justify-center">
+          <svg id="turntableSvg" viewBox="0 0 360 360" class="w-full h-full drop-shadow-[0_18px_28px_rgba(62,8,27,0.22)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Gradiente da caixa do toca-discos em Bordô #6D1030 e Vinho #3E081B -->
+              <linearGradient id="plinthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7D1539"/>
+                <stop offset="55%" stop-color="#6D1030"/>
+                <stop offset="100%" stop-color="#3E081B"/>
+              </linearGradient>
+
+              <!-- Gradiente metálico cinza acetinado para o braço e prato -->
+              <linearGradient id="metalGray" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DCDCE0"/>
+                <stop offset="45%" stop-color="#A6A6AC"/>
+                <stop offset="100%" stop-color="#77777E"/>
+              </linearGradient>
+
+              <!-- Reflexo realista de luz no vinil preto -->
+              <linearGradient id="vinylSheen" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+                <stop offset="28%" stop-color="#ffffff" stop-opacity="0.02"/>
+                <stop offset="50%" stop-color="#EBC7D2" stop-opacity="0.12"/>
+                <stop offset="72%" stop-color="#ffffff" stop-opacity="0.01"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14"/>
+              </linearGradient>
+
+              <!-- Gradiente do selo central em Verde Sálvia #A9AE8A -->
+              <radialGradient id="sageLabelGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#BBC09E"/>
+                <stop offset="70%" stop-color="#A9AE8A"/>
+                <stop offset="100%" stop-color="#8F9570"/>
+              </radialGradient>
+
+              <!-- Arco superior do vinil onde "Save the date" será escrito letra por letra -->
+              <path id="topTextArc" d="M 82,180 A 98,98 0 1,1 278,180" fill="none" />
+
+              <!-- Arco inferior do vinil onde "25 e 27 de março" será escrito letra por letra -->
+              <path id="bottomTextArc" d="M 73,180 A 107,107 0 0,0 287,180" fill="none" />
+            </defs>
+
+            <!-- Sombra suave projetada -->
+            <rect x="24" y="30" width="312" height="312" rx="34" fill="#3E081B" opacity="0.22"/>
+
+            <!-- Base/Corpo do Toca-Discos em Bordô -->
+            <rect x="20" y="22" width="320" height="316" rx="34" fill="url(#plinthGrad)" stroke="#3E081B" stroke-width="2"/>
+            <!-- Filete interno delicado em Blush/Creme -->
+            <rect x="29" y="31" width="302" height="298" rx="26" fill="none" stroke="#EBC7D2" stroke-opacity="0.26" stroke-width="1"/>
+
+            <!-- Detalhes do painel do toca-discos (Canto inferior esquerdo: seletor e LED Rosa Lírio) -->
+            <g transform="translate(46, 294)">
+              <circle cx="10" cy="10" r="10" fill="url(#metalGray)" stroke="#3E081B" stroke-width="1.2"/>
+              <line x1="10" y1="3" x2="10" y2="10" stroke="#6D1030" stroke-width="1.8" stroke-linecap="round"/>
+              <circle id="powerLed" cx="30" cy="10" r="3.5" fill="#E5508A"/>
+              <circle cx="30" cy="10" r="6" fill="#E5508A" opacity="0.28"/>
+            </g>
+
+            <!-- Pequena assinatura de paleta no canto superior esquerdo da base -->
+            <g transform="translate(46, 48)">
+              <circle cx="4" cy="4" r="2.5" fill="#E5508A"/>
+              <circle cx="13" cy="4" r="2.5" fill="#A9AE8A"/>
+              <circle cx="22" cy="4" r="2.5" fill="#EBC7D2"/>
+            </g>
+
+            <!-- Prato Giratório Metálico Cinza sob o vinil -->
+            <circle cx="180" cy="180" r="136" fill="url(#metalGray)" stroke="#3E081B" stroke-width="1.5"/>
+            <circle cx="180" cy="180" r="132" fill="#2A2728"/>
+
+            <!-- GRUPO GIRATÓRIO DO DISCO DE VINIL (Disco + Sulcos + Textos Curvados + Selo Sálvia Liso) -->
+            <g id="vinylRotatingGroup">
+              <!-- Corpo do Disco de Vinil Preto -->
+              <circle cx="180" cy="180" r="128" fill="#161415" stroke="#0C0B0B" stroke-width="1.5"/>
+
+              <!-- Sulcos concêntricos realistas -->
+              <circle cx="180" cy="180" r="122" fill="none" stroke="#2B2829" stroke-width="0.7"/>
+              <circle cx="180" cy="180" r="115" fill="none" stroke="#262324" stroke-width="0.6"/>
+              <circle cx="180" cy="180" r="108" fill="none" stroke="#2D2A2B" stroke-width="0.7"/>
+              <circle cx="180" cy="180" r="91" fill="none" stroke="#262324" stroke-width="0.6"/>
+              <circle cx="180" cy="180" r="84" fill="none" stroke="#2D2A2B" stroke-width="0.7"/>
+              <circle cx="180" cy="180" r="76" fill="none" stroke="#242122" stroke-width="0.6"/>
+              <circle cx="180" cy="180" r="68" fill="none" stroke="#2D2A2B" stroke-width="0.8"/>
+
+              <!-- Reflexo acetinado sobre o vinil -->
+              <circle cx="180" cy="180" r="127" fill="url(#vinylSheen)"/>
+
+              <!-- Marquinhas sutis de brilho no vinil para evidenciar a rotação -->
+              <path d="M 180 57 A 123 123 0 0 1 215 62" fill="none" stroke="#EBC7D2" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M 145 298 A 123 123 0 0 0 180 303" fill="none" stroke="#EBC7D2" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- TEXTO CURVADO SUPERIOR NO DISCO: "Save the date" -->
+              <text fill="#F8EFE6" font-family="Instrument Serif, serif" font-style="italic" font-size="25.5" letter-spacing="2.2">
+                <textPath id="vinylTopTextPath" href="#topTextArc" startOffset="50%" text-anchor="middle"></textPath>
+              </text>
+
+              <!-- TEXTO CURVADO INFERIOR NO DISCO: "25 e 27 de março" (Cormorant Garamond) -->
+              <text fill="#EBC7D2" font-family="Cormorant Garamond, serif" font-weight="600" font-size="18.5" letter-spacing="2.8">
+                <textPath id="vinylBottomTextPath" href="#bottomTextArc" startOffset="50%" text-anchor="middle"></textPath>
+              </text>
+
+              <!-- Selo Central do Disco em Verde Sálvia #A9AE8A (Totalmente liso, sem texto) -->
+              <circle cx="180" cy="180" r="46" fill="url(#sageLabelGrad)" stroke="#6D1030" stroke-width="1.5"/>
+              <circle cx="180" cy="180" r="40" fill="none" stroke="#F8EFE6" stroke-opacity="0.5" stroke-width="0.9"/>
+              <circle cx="180" cy="180" r="19" fill="none" stroke="#6D1030" stroke-opacity="0.22" stroke-width="0.8"/>
+
+              <!-- Anel metálico e furo central do disco -->
+              <circle cx="180" cy="180" r="8.5" fill="#3E081B"/>
+              <circle cx="180" cy="180" r="5" fill="#F8EFE6"/>
+            </g>
+
+            <!-- Descanso lateral do braço (Tonearm Rest) -->
+            <rect x="295" y="176" width="12" height="16" rx="4" fill="#3E081B" stroke="#A6A6AC" stroke-width="1"/>
+
+            <!-- BRAÇO DO TOCA-DISCOS (TONEARM) -->
+            <g id="tonearmGroup" class="tonearm-group">
+              <circle cx="294" cy="66" r="22" fill="url(#metalGray)" stroke="#3E081B" stroke-width="1.5"/>
+              <circle cx="294" cy="66" r="15" fill="#6D1030"/>
+              <circle cx="294" cy="66" r="7" fill="url(#metalGray)"/>
+              <circle cx="294" cy="66" r="2.5" fill="#E5508A"/>
+
+              <rect x="286" y="34" width="16" height="14" rx="3" fill="#4A484B" stroke="#DCDCE0" stroke-width="1"/>
+
+              <path d="M 294 66 L 294 176 Q 294 192 283 206 L 273 219"
+                    fill="none" stroke="url(#metalGray)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 294 66 L 294 176 Q 294 192 283 206 L 273 219"
+                    fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+
+              <!-- Cápsula em Bordô e Agulha em Rosa Lírio -->
+              <g transform="translate(273, 219) rotate(36)">
+                <rect x="-6" y="-2" width="12" height="22" rx="3" fill="#6D1030" stroke="#DCDCE0" stroke-width="1"/>
+                <rect x="-3.5" y="4" width="7" height="8" rx="1.5" fill="#E5508A"/>
+                <path d="M 6 6 L 12 4" stroke="#DCDCE0" stroke-width="1.8" stroke-linecap="round"/>
+                <polygon points="-1.5,20 1.5,20 0,25" fill="#F8EFE6"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- BLOCO TIPOGRAFIA: GRADUAÇÃO + CAPELO + NOME CURSIVO + INDICADOR DE ROLAGEM -->
+      <div class="relative z-20 flex flex-col items-center text-center pb-1">
+        <div id="typographyStage" class="reveal-stage relative flex flex-col items-center">
+          <div class="relative inline-block">
+            <!-- CAPELO DE FORMATURA ILUSTRADO NA IDENTIDADE VISUAL -->
+            <div id="capeloWrapper" class="opacity-0 pointer-events-none absolute -top-6 -left-3 sm:-top-7 sm:-left-4 w-11 h-9 sm:w-12 sm:h-10 z-30">
+              <svg viewBox="0 0 80 64" class="w-full h-full drop-shadow-[0_4px_6px_rgba(62,8,27,0.28)]" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 22 33 L 22 45 C 22 50, 58 50, 58 45 L 58 33 Z" fill="#3E081B"/>
+                <path d="M 22 41 C 34 45, 46 45, 58 41" fill="none" stroke="#A9AE8A" stroke-width="1.8"/>
+                <polygon points="40,10 74,26 40,41 6,26" fill="#6D1030" stroke="#3E081B" stroke-width="1.2" stroke-linejoin="round"/>
+                <polygon points="40,12.5 70,26 40,38.5 10,26" fill="none" stroke="#EBC7D2" stroke-opacity="0.45" stroke-width="0.9"/>
+                <circle cx="40" cy="25.5" r="2.6" fill="#E5508A"/>
+                <path d="M 40 25.5 Q 55 29 63 38" fill="none" stroke="#E5508A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 63 38 L 60 51 L 66 51 Z" fill="#E5508A"/>
+                <circle cx="63" cy="38" r="2" fill="#A9AE8A"/>
+              </svg>
+            </div>
+
+            <h1 class="font-serif-title italic text-[40px] sm:text-[45px] leading-none text-[#6D1030] tracking-tight">
+              Graduação
+            </h1>
+          </div>
+
+          <!-- Nome da Formanda em fonte cursiva elegante (Great Vibes) -->
+          <p class="font-signature text-[38px] sm:text-[43px] text-[#6D1030] leading-[1.08] mt-1 px-2">
+            Júlia Mendonça de Souza
+          </p>
+        </div>
+
+        <!-- Indicador sutil para rolar a tela para baixo -->
+        <a href="#detalhesSection"
+           id="scrollCueStage"
+           class="reveal-stage mt-4 inline-flex flex-col items-center gap-1 text-[#6D1030]/75 hover:text-[#6D1030] transition cursor-pointer">
+          <span class="text-[10px] uppercase tracking-[0.22em] font-medium">Deslize para confirmar a data</span>
+          <svg class="scroll-hint w-4 h-4 text-[#E5508A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DOBRA 2 (ABAIXO DA ROLAGEM): CALENDÁRIO + CONTAGEM REGRESSIVA + NOTA
+         ===================================================================== -->
+    <section id="detalhesSection" class="relative z-20 px-6 pt-8 pb-14 flex flex-col items-center text-center border-t border-[#6D1030]/12 bg-[#F8EFE6]/75">
+
+      <!-- Divisor ornamental fino em Sálvia e Rosa Lírio -->
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-8 h-[1px] bg-[#A9AE8A]"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#E5508A]"></span>
+        <span class="w-8 h-[1px] bg-[#A9AE8A]"></span>
+      </div>
+
+      <p class="font-date-editorial italic text-[24px] sm:text-[26px] text-[#6D1030] leading-snug mb-1">
+        25 e 27 de março de 2027
+      </p>
+      <p class="text-[12px] text-[#3E081B]/75 tracking-wide mb-6 max-w-[270px]">
+        Reserve essas datas especiais na sua agenda para celebrarmos juntos.
+      </p>
+
+      <!-- Botão Principal: Adicionar no meu calendário -->
+      <div class="relative w-full max-w-[300px] mb-7">
+        <button id="addCalendarBtn"
+                type="button"
+                class="btn-bordo w-full py-3.5 px-5 rounded-full flex items-center justify-center gap-2.5 text-[13px] sm:text-sm font-medium tracking-wide cursor-pointer">
+          <svg class="w-4 h-4 text-[#EBC7D2] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="M12 14v4"/>
+            <path d="M10 16h4"/>
+          </svg>
+          <span>Adicionar no meu calendário</span>
+        </button>
+
+        <!-- Popover de opções de calendário (Apple/iOS .ics & Google Agenda) -->
+        <div id="calendarPopover"
+             class="hidden absolute bottom-full mb-2.5 left-0 right-0 bg-[#F8EFE6] border border-[#6D1030]/25 rounded-2xl p-3.5 shadow-[0_14px_30px_rgba(62,8,27,0.22)] z-40 text-left">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6D1030]">
+              27 de Março de 2027
+            </span>
+            <button id="closePopoverBtn" type="button" class="text-[#6D1030]/60 hover:text-[#6D1030] p-1 text-xs" aria-label="Fechar">✕</button>
+          </div>
+          <p class="text-[11px] text-[#3E081B]/80 mb-2.5 leading-snug">
+            Arquivo de calendário gerado! Escolha abaixo caso queira abrir diretamente no Google Agenda:
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="downloadIcsAgainBtn"
+                    type="button"
+                    class="py-2 px-2.5 rounded-xl bg-[#6D1030] text-[#F8EFE6] text-[11px] font-medium text-center hover:bg-[#520A23] transition">
+              Apple / Outlook (.ics)
+            </button>
+            <a id="googleCalLink"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="py-2 px-2.5 rounded-xl bg-[#EBC7D2]/75 text-[#6D1030] border border-[#6D1030]/20 text-[11px] font-semibold text-center hover:bg-[#EBC7D2] transition">
+              Google Agenda
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LETREIROS DA CONTAGEM REGRESSIVA (Sincronizados com o fuso America/Sao_Paulo) -->
+      <div class="w-full max-w-[320px]">
+        <div class="grid grid-cols-4 gap-2" role="timer" aria-label="Contagem regressiva para 27 de março de 2027">
+          <div class="countdown-tile rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center">
+            <span id="cdDays" class="font-serif-title text-[26px] sm:text-[29px] leading-none text-[#6D1030] tabular-nums">000</span>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#3E081B]/75 mt-1 font-medium">Dias</span>
+          </div>
+          <div class="countdown-tile rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center">
+            <span id="cdHours" class="font-serif-title text-[26px] sm:text-[29px] leading-none text-[#6D1030] tabular-nums">00</span>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#3E081B]/75 mt-1 font-medium">Horas</span>
+          </div>
+          <div class="countdown-tile rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center">
+            <span id="cdMinutes" class="font-serif-title text-[26px] sm:text-[29px] leading-none text-[#6D1030] tabular-nums">00</span>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#3E081B]/75 mt-1 font-medium">Min</span>
+          </div>
+          <div class="countdown-tile rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center">
+            <span id="cdSeconds" class="font-serif-title text-[26px] sm:text-[29px] leading-none text-[#E5508A] tabular-nums">00</span>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#3E081B]/75 mt-1 font-medium">Seg</span>
+          </div>
+        </div>
+
+        <!-- Texto solicitado abaixo da contagem regressiva -->
+        <div class="flex items-center justify-center gap-2 mt-4">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#A9AE8A]"></span>
+          <p class="font-serif-title italic text-[17px] sm:text-[18px] text-[#6D1030]/85 tracking-wide">
+            mais informações em breve
+          </p>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#A9AE8A]"></span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * SAVE THE DATE INTERATIVO — JÚLIA MENDONÇA DE SOUZA (FORMATURA 2027)
+     * Coreografia de 15s + Música "Promiscuous" (Nelly Furtado) + Brasília BRT
+     * =========================================================================
+     */
+
+    const envelopeOverlay = document.getElementById('envelopeOverlay');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+    const turntableWrapper = document.getElementById('turntableWrapper');
+    const vinylTopTextPath = document.getElementById('vinylTopTextPath');
+    const vinylBottomTextPath = document.getElementById('vinylBottomTextPath');
+    const tonearmGroup = document.getElementById('tonearmGroup');
+    const vinylRotatingGroup = document.getElementById('vinylRotatingGroup');
+    const typographyStage = document.getElementById('typographyStage');
+    const capeloWrapper = document.getElementById('capeloWrapper');
+    const scrollCueStage = document.getElementById('scrollCueStage');
+    const replayBtn = document.getElementById('replayBtn');
+
+    const TOP_VINYL_TEXT = 'Save the date';
+    const BOTTOM_VINYL_TEXT = '25 e 27 de março';
+
+    let timelineTimers = [];
+    let inviteStarted = false;
+
+    function clearTimeline() {
+      timelineTimers.forEach(id => clearTimeout(id));
+      timelineTimers = [];
+    }
+
+    function schedule(fn, delayMs) {
+      const id = setTimeout(fn, delayMs);
+      timelineTimers.push(id);
+      return id;
+    }
+
+    /**
+     * Animação letra por letra ao longo do caminho SVG curvo do disco
+     */
+    function animateCurvedText(textPathEl, fullText, startDelayMs, durationMs) {
+      const chars = Array.from(fullText);
+      const stepMs = durationMs / Math.max(chars.length, 1);
+
+      chars.forEach((_, idx) => {
+        schedule(() => {
+          textPathEl.textContent = chars.slice(0, idx + 1).join('');
+        }, startDelayMs + idx * stepMs);
+      });
+    }
+
+    /**
+     * Executa a coreografia completa de 15 segundos
+     */
+    function playChoreography() {
+      clearTimeline();
+
+      // Volta suavemente ao topo da tela ao dar replay
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Resetar estados visuais
+      turntableWrapper.classList.remove('visible');
+      vinylTopTextPath.textContent = '';
+      vinylBottomTextPath.textContent = '';
+      tonearmGroup.classList.remove('playing', 'vibrating');
+      vinylRotatingGroup.classList.remove('vinyl-spinning');
+      typographyStage.classList.remove('visible');
+      capeloWrapper.classList.remove('capelo-animate');
+      capeloWrapper.style.opacity = '0';
+      scrollCueStage.classList.remove('visible');
+
+      // 0.0s – 1.2s: Surgimento suave do toca-discos
+      schedule(() => {
+        turntableWrapper.classList.add('visible');
+      }, 120);
+
+      // 1.2s – 3.5s: Escrita letra por letra na volta superior ("Save the date")
+      animateCurvedText(vinylTopTextPath, TOP_VINYL_TEXT, 1200, 2200);
+
+      // 3.5s – 5.8s: Escrita letra por letra na volta inferior ("25 e 27 de março")
+      animateCurvedText(vinylBottomTextPath, BOTTOM_VINYL_TEXT, 3550, 2200);
+
+      // 8.2s – 9.5s: Braço do toca-discos se move e pousa sobre o disco
+      schedule(() => {
+        tonearmGroup.classList.add('playing');
+      }, 8200);
+
+      // 9.5s+: O disco começa a girar com as escritas
+      schedule(() => {
+        vinylRotatingGroup.classList.add('vinyl-spinning');
+        tonearmGroup.classList.add('vibrating');
+      }, 9500);
+
+      // 10.2s – 11.8s: Surge abaixo do disco "Graduação" e "Júlia Mendonça de Souza"
+      schedule(() => {
+        typographyStage.classList.add('visible');
+      }, 10200);
+
+      // 11.8s – 12.8s: O pequeno capelo cai e pousa em cima de "Graduação"
+      schedule(() => {
+        capeloWrapper.classList.add('capelo-animate');
+      }, 11850);
+
+      // 12.8s – 15.0s: Surge o indicador sutil para rolar para a seção inferior
+      schedule(() => {
+        scrollCueStage.classList.add('visible');
+      }, 12900);
+    }
+
+    replayBtn.addEventListener('click', () => {
+      playChoreography();
+    });
+
+    /**
+     * =========================================================================
+     * TRILHA SONORA: "PROMISCUOUS" — NELLY FURTADO (YOUTUBE IFRAME API)
+     * Desbloqueada diretamente no gesto de abertura do convite (iOS & Android)
+     * =========================================================================
+     */
+    const musicPillBtn = document.getElementById('musicPillBtn');
+    const musicStatusText = document.getElementById('musicStatusText');
+    const musicEqualizer = document.getElementById('musicEqualizer');
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingPlayOnReady = false;
+
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytMusicPlayer', {
+        height: '200',
+        width: '200',
+        videoId: '0J3vgcE5i2o', // Nelly Furtado - Promiscuous (Official)
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: '0J3vgcE5i2o',
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange
+        }
+      });
+    };
+
+    function updateMusicUI(playing) {
+      if (playing) {
+        musicStatusText.textContent = 'Promiscuous · Nelly Furtado';
+        musicEqualizer.classList.remove('opacity-40');
+      } else {
+        musicStatusText.textContent = 'Tocar Promiscuous';
+        musicEqualizer.classList.add('opacity-40');
+      }
+    }
+
+    function startPromiscuousAudio() {
+      if (!ytPlayer || !ytReady) {
+        pendingPlayOnReady = true;
+        return;
+      }
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(80);
+        ytPlayer.playVideo();
+        updateMusicUI(true);
+      } catch (e) {
+        updateMusicUI(false);
+      }
+    }
+
+    function onPlayerReady(event) {
+      ytReady = true;
+      event.target.setVolume(80);
+      if (pendingPlayOnReady) {
+        pendingPlayOnReady = false;
+        startPromiscuousAudio();
+      }
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        updateMusicUI(true);
+      } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+        updateMusicUI(false);
+      }
+    }
+
+    // Gesto explícito de abertura do convite: inicia música e coreografia simultaneamente
+    function handleOpenInvitation() {
+      if (inviteStarted) return;
+      inviteStarted = true;
+
+      envelopeOverlay.classList.add('opened');
+      setTimeout(() => {
+        envelopeOverlay.style.display = 'none';
+      }, 850);
+
+      startPromiscuousAudio();
+      playChoreography();
+    }
+
+    openInviteBtn.addEventListener('click', handleOpenInvitation);
+    envelopeOverlay.addEventListener('click', handleOpenInvitation);
+
+    // Controle manual Play/Pause no botão superior direito
+    musicPillBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!ytPlayer || !ytReady || typeof ytPlayer.getPlayerState !== 'function') {
+        startPromiscuousAudio();
+        return;
+      }
+
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+        updateMusicUI(false);
+      } else {
+        startPromiscuousAudio();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * CONTAGEM REGRESSIVA SINCRONIZADA COM O FUSO AMERICA/SAO_PAULO (BRASÍLIA)
+     * =========================================================================
+     */
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMinutes = document.getElementById('cdMinutes');
+    const cdSeconds = document.getElementById('cdSeconds');
+
+    const TARGET_BRASILIA_ISO = '2027-03-27T00:00:00-03:00';
+    const TARGET_TIMESTAMP_MS = new Date(TARGET_BRASILIA_ISO).getTime();
+
+    function updateBrasiliaCountdown() {
+      const nowMs = Date.now();
+      const diffMs = TARGET_TIMESTAMP_MS - nowMs;
+
+      if (diffMs <= 0) {
+        cdDays.textContent = '000';
+        cdHours.textContent = '00';
+        cdMinutes.textContent = '00';
+        cdSeconds.textContent = '00';
+        return;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      cdDays.textContent = String(days).padStart(days >= 100 ? 3 : 2, '0');
+      cdHours.textContent = String(hours).padStart(2, '0');
+      cdMinutes.textContent = String(minutes).padStart(2, '0');
+      cdSeconds.textContent = String(seconds).padStart(2, '0');
+    }
+
+    /**
+     * =========================================================================
+     * AUTOMAÇÃO DE CALENDÁRIO (.ICS UNIVERSAL + GOOGLE AGENDA)
+     * =========================================================================
+     */
+    const addCalendarBtn = document.getElementById('addCalendarBtn');
+    const calendarPopover = document.getElementById('calendarPopover');
+    const closePopoverBtn = document.getElementById('closePopoverBtn');
+    const downloadIcsAgainBtn = document.getElementById('downloadIcsAgainBtn');
+    const googleCalLink = document.getElementById('googleCalLink');
+
+    const gCalParams = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: 'Graduação — Júlia Mendonça de Souza',
+      dates: '20270327T190000Z/20270328T010000Z',
+      details: 'Save the Date! Celebração de Formatura de Júlia Mendonça de Souza (25 e 27 de março de 2027).',
+      ctz: 'America/Sao_Paulo'
+    });
+    googleCalLink.href = `https://calendar.google.com/calendar/render?${gCalParams.toString()}`;
+
+    function triggerIcsDownload() {
+      const uid = `formatura-julia-mendonca-2027-${Date.now()}@savethedate`;
+      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Save the Date//Formatura Julia Mendonca 2027//PT',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${dtStamp}`,
+        'DTSTART:20270327T190000Z',
+        'DTEND:20270328T010000Z',
+        'SUMMARY:Graduação — Júlia Mendonça de Souza',
+        'DESCRIPTION:Save the Date! Formatura de Júlia Mendonça de Souza (25 e 27 de março de 2027).',
+        'STATUS:CONFIRMED',
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Amanhã é a Graduação de Júlia Mendonça de Souza!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+
+      const icsContent = icsLines.join('\r\n');
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Save-the-Date-Julia-Mendonca-27-03-2027.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    addCalendarBtn.addEventListener('click', () => {
+      triggerIcsDownload();
+      calendarPopover.classList.remove('hidden');
+    });
+
+    downloadIcsAgainBtn.addEventListener('click', () => {
+      triggerIcsDownload();
+    });
+
+    closePopoverBtn.addEventListener('click', () => {
+      calendarPopover.classList.add('hidden');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!calendarPopover.classList.contains('hidden')) {
+        const isClickInside = calendarPopover.contains(event.target) || addCalendarBtn.contains(event.target);
+        if (!isClickInside) {
+          calendarPopover.classList.add('hidden');
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBrasiliaCountdown();
+      setInterval(updateBrasiliaCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
